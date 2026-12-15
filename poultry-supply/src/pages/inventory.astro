@@ -1,0 +1,58 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import '../styles/inventory.css';
+---
+
+<AppLayout title="Inventory" active="inventory">
+	<div class="page inventory-page">
+		<header class="page-head">
+			<div>
+				<p class="eyebrow">
+					<svg class="icon" aria-hidden="true"><use href="#i-box"></use></svg>
+					Stock room
+				</p>
+				<h1>Feed &amp; vet inventory</h1>
+				<p class="page-sub">Keep whole-sack and tingi-kilo counts honest, work lots in FEFO order, and see which vaccines or supplies are nearing expiry before they cost you.</p>
+			</div>
+			<div class="page-actions">
+				<a class="btn btn-ghost" href="/procurement">
+					<svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg>
+					Receive a delivery
+				</a>
+				<button class="btn btn-primary" id="open-break" type="button">
+					<svg class="icon" aria-hidden="true"><use href="#i-split"></use></svg>
+					Break a sack
+				</button>
+			</div>
+		</header>
+
+		<section class="inv-kpis" id="inv-kpis" aria-label="Inventory summary"></section>
+
+		<section class="card inv-card">
+			<div class="inv-tabs-row">
+				<div class="seg" id="inv-tabs" role="tablist" aria-label="Inventory views">
+					<button type="button" role="tab" data-tab="stock" class="active" aria-selected="true">Stock on hand <span class="tab-count" id="tab-count-stock">0</span></button>
+					<button type="button" role="tab" data-tab="expiry" aria-selected="false">Expiry &amp; lots <span class="tab-count" id="tab-count-expiry">0</span></button>
+					<button type="button" role="tab" data-tab="logs" aria-selected="false">Breakdown log <span class="tab-count" id="tab-count-logs">0</span></button>
+				</div>
+				<div class="inv-tools" id="inv-tools">
+					<div class="input-group inv-search">
+						<svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+						<input class="input" id="inv-search" type="search" placeholder="Search item, brand or lot…" autocomplete="off" aria-label="Search inventory" />
+					</div>
+					<select class="select" id="inv-cat" aria-label="Filter by category">
+						<option value="All">All categories</option>
+						<option value="Feeds">Feeds</option>
+						<option value="Vet Supplies">Vet supplies</option>
+						<option value="Equipment">Equipment</option>
+					</select>
+				</div>
+			</div>
+			<div id="inv-view" role="tabpanel"></div>
+		</section>
+	</div>
+</AppLayout>
+
+<script>
+	import '../scripts/inventory';
+</script>

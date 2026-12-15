@@ -1,0 +1,205 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/fraunces';
+import '../styles/global.css';
+import '../styles/login.css';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Sign in to HIKARI Supply OS — poultry supply and animal feed store operations." />
+		<meta name="theme-color" content="#0f2e22" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>Sign in · HIKARI Supply OS</title>
+		<script is:inline>
+			(function () {
+				var next = '/';
+				try {
+					var raw = new URLSearchParams(location.search).get('next') || '';
+					if (raw.charAt(0) === '/' && raw.charAt(1) !== '/' && raw.indexOf('/login') !== 0) next = raw;
+				} catch (e) {}
+				var authed = false;
+				try {
+					var a = JSON.parse(localStorage.getItem('hikari-auth-v1') || 'null');
+					var s = JSON.parse(sessionStorage.getItem('hikari-session-v1') || 'null');
+					authed = !!(a && s && s.fp === String(a.hash || '').slice(0, 16) && s.expiresAt > Date.now());
+					if (localStorage.getItem('hikari-auth-v1')) document.documentElement.classList.add('has-account');
+				} catch (e) {}
+				if (authed) location.replace(next);
+			})();
+		</script>
+	</head>
+	<body class="auth-body">
+		<!-- Icon sprite (sign-in page renders outside AppLayout) -->
+		<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+			<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L20.5 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></symbol>
+			<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 8.2L12 13l8.7-4.8"/><path d="M12 13v8"/></symbol>
+			<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H7a2 2 0 0 1-2-2V4z"/><path d="M5 17h14"/><path d="M9 8h6"/></symbol>
+			<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h6.5"/></symbol>
+			<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+			<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 9v5"/><path d="M12 17.5v.2"/></symbol>
+			<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+			<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M12 8v6M9 11h6"/></symbol>
+			<symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="M15 8l4 4-4 4M19 12H9"/></symbol>
+			<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+		</svg>
+		<main class="auth-shell">
+			<section class="auth-brand" aria-label="About HIKARI Supply OS">
+				<div class="auth-brand-top">
+					<span class="brand-mark" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none">
+							<circle cx="12" cy="12" r="4" fill="currentColor"></circle>
+							<path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+						</svg>
+					</span>
+					<span class="brand-copy">
+						<span class="brand-name">HIKARI</span>
+						<span class="brand-sub">Supply OS</span>
+					</span>
+				</div>
+
+				<div class="auth-hero">
+					<p class="eyebrow">Poultry supply &amp; animal feed store operations</p>
+					<h1>Run the feed store like <em>clockwork.</em></h1>
+					<p>One till for whole-sack and tingi selling, FEFO stock, farm utang, supplier deliveries and the cash drawer — built for the way Philippine agri-supply stores actually trade.</p>
+					<div class="auth-features">
+						<div class="auth-feature">
+							<span><svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg></span>
+							<div><strong>Dual-unit counter POS</strong><small>Sell by sack or tingi kilo with automatic sack breaking.</small></div>
+						</div>
+						<div class="auth-feature">
+							<span><svg class="icon" aria-hidden="true"><use href="#i-box"></use></svg></span>
+							<div><strong>FEFO stock &amp; expiry</strong><small>Lot-level batches, reorder alerts and receiving against the DR.</small></div>
+						</div>
+						<div class="auth-feature">
+							<span><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span>
+							<div><strong>Farm utang ledger</strong><small>Credit limits, due dates, oldest-first payments and printable SOA.</small></div>
+						</div>
+						<div class="auth-feature">
+							<span><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg></span>
+							<div><strong>Dispatch &amp; POD</strong><small>Schedule drops, capture proof of delivery and reconcile the drawer.</small></div>
+						</div>
+					</div>
+				</div>
+
+				<div class="auth-brand-foot">
+					<span><strong>HIRAIYA</strong> · Team HIKARI</span>
+					<span>Validation prototype for Team MIRAI</span>
+				</div>
+			</section>
+
+			<section class="auth-panel" aria-label="Account access">
+				<div class="auth-card">
+					<div class="auth-mobile-brand">
+						<span class="brand-mark" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none">
+								<circle cx="12" cy="12" r="4" fill="currentColor"></circle>
+								<path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+							</svg>
+						</span>
+						<strong>HIKARI</strong>
+					</div>
+
+					<div class="auth-banner" id="auth-banner" role="status" hidden></div>
+
+					<!-- First run: create the owner account and open the store -->
+					<div data-mode="setup">
+						<div class="auth-card-head">
+							<p class="eyebrow">First-time setup</p>
+							<h1>Open your store</h1>
+							<p>Create the owner account for this browser. Your store starts completely blank — add products, farm accounts and suppliers once you’re in.</p>
+						</div>
+						<form class="auth-form" id="setup-form" novalidate autocomplete="off">
+							<div class="field">
+								<label for="su-name">Owner full name</label>
+								<input class="input" id="su-name" name="name" type="text" placeholder="e.g. Rosa Mendoza" maxlength="80" autocomplete="name" required />
+							</div>
+							<div class="field">
+								<label for="su-store">Store name <span class="muted">(optional)</span></label>
+								<input class="input" id="su-store" name="store" type="text" placeholder="e.g. San Isidro Feeds &amp; Vet Supply" maxlength="80" autocomplete="organization" />
+							</div>
+							<div class="field">
+								<label for="su-user">Username</label>
+								<input class="input" id="su-user" name="username" type="text" placeholder="e.g. rosa.owner" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+							</div>
+							<div class="field">
+								<label for="su-pass">Password</label>
+								<div class="auth-pass">
+									<input class="input" id="su-pass" name="password" type="password" placeholder="At least 8 characters, letters and numbers" autocomplete="new-password" required />
+									<button class="auth-eye" type="button" data-toggle-pass="su-pass" aria-label="Show password">Show</button>
+								</div>
+								<div class="pw-meter" id="pw-meter" data-score="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+								<div class="pw-row"><span>Password strength</span><strong id="pw-label">Too short</strong></div>
+							</div>
+							<div class="field">
+								<label for="su-pass2">Confirm password</label>
+								<div class="auth-pass">
+									<input class="input" id="su-pass2" name="confirm" type="password" placeholder="Type the password again" autocomplete="new-password" required />
+									<button class="auth-eye" type="button" data-toggle-pass="su-pass2" aria-label="Show password">Show</button>
+								</div>
+							</div>
+							<div class="auth-error" id="setup-error" role="alert" hidden></div>
+							<button class="btn btn-primary auth-submit" id="setup-submit" type="submit">
+								<svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+								Create store &amp; sign in
+							</button>
+						</form>
+					</div>
+
+					<!-- Returning owner -->
+					<div data-mode="login">
+						<div class="auth-card-head">
+							<p class="eyebrow">Owner sign in</p>
+							<h1>Welcome back</h1>
+							<p>Sign in to open the counter, stock room and utang ledger for this store.</p>
+						</div>
+						<form class="auth-form" id="login-form" novalidate>
+							<div class="field">
+								<label for="li-user">Username</label>
+								<input class="input" id="li-user" name="username" type="text" placeholder="Your username" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+							</div>
+							<div class="field">
+								<label for="li-pass">Password</label>
+								<div class="auth-pass">
+									<input class="input" id="li-pass" name="password" type="password" placeholder="Your password" autocomplete="current-password" required />
+									<button class="auth-eye" type="button" data-toggle-pass="li-pass" aria-label="Show password">Show</button>
+								</div>
+							</div>
+							<div class="auth-error" id="login-error" role="alert" hidden></div>
+							<button class="btn btn-primary auth-submit" id="login-submit" type="submit">
+								<svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>
+								Sign in
+							</button>
+							<div class="auth-row">
+								<span>Idle sessions lock after 30 minutes.</span>
+								<span id="lock-hint" hidden></span>
+							</div>
+						</form>
+
+						<details class="auth-forgot">
+							<summary>Forgot password?</summary>
+							<div>
+								<p>This prototype keeps the owner account only in this browser — there is no server to send a reset link.</p>
+								<p>If you are locked out, erase the local account and store data, then create a fresh store.</p>
+								<button class="auth-link danger" id="erase-local" type="button">Erase local account &amp; store data</button>
+							</div>
+						</details>
+					</div>
+
+					<div class="auth-security">
+						<svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+						<span><strong>Prototype security.</strong> Passwords are salted and hashed (PBKDF2-SHA-256) and never leave this browser. Production deployments need server-side authentication and encrypted backups.</span>
+					</div>
+					<p class="auth-foot">HIRAIYA · Team HIKARI — Validation prototype for Team MIRAI</p>
+				</div>
+			</section>
+		</main>
+
+		<script>
+			import '../scripts/login';
+		</script>
+	</body>
+</html>

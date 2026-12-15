@@ -1,0 +1,55 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import '../styles/settings.css';
+---
+
+<AppLayout title="Settings" active="settings">
+	<div class="page settings-page">
+		<header class="page-head">
+			<div>
+				<p class="eyebrow">
+					<svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg>
+					Store admin
+				</p>
+				<h1>Settings</h1>
+				<p class="page-sub">Set up your store profile, build your product list, manage farm accounts and suppliers, and keep your owner account secure. Everything here is saved in this browser as you go.</p>
+			</div>
+		</header>
+
+		<nav class="settings-tabs" id="settings-tabs" aria-label="Settings sections">
+			<button class="settings-tab" type="button" data-stab="store">
+				<span class="stab-ico"><svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg></span>
+				<span class="stab-copy"><strong>Store profile</strong><small>Name, location, float</small></span>
+			</button>
+			<button class="settings-tab" type="button" data-stab="products">
+				<span class="stab-ico"><svg class="icon" aria-hidden="true"><use href="#i-box"></use></svg></span>
+				<span class="stab-copy"><strong>Products</strong><small>Feed, vet, equipment</small></span>
+				<span class="stab-count" data-stab-count="products">0</span>
+			</button>
+			<button class="settings-tab" type="button" data-stab="customers">
+				<span class="stab-ico"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span>
+				<span class="stab-copy"><strong>Customers</strong><small>Farms, terms, limits</small></span>
+				<span class="stab-count" data-stab-count="customers">0</span>
+			</button>
+			<button class="settings-tab" type="button" data-stab="suppliers">
+				<span class="stab-ico"><svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg></span>
+				<span class="stab-copy"><strong>Suppliers</strong><small>Terms and contacts</small></span>
+				<span class="stab-count" data-stab-count="suppliers">0</span>
+			</button>
+			<button class="settings-tab" type="button" data-stab="security">
+				<span class="stab-ico"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+				<span class="stab-copy"><strong>Security</strong><small>Password and session</small></span>
+			</button>
+			<button class="settings-tab" type="button" data-stab="data">
+				<span class="stab-ico"><svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg></span>
+				<span class="stab-copy"><strong>Data</strong><small>Sample, clear, reset</small></span>
+			</button>
+		</nav>
+
+		<div class="settings-view" id="settings-view"></div>
+	</div>
+</AppLayout>
+
+<script>
+	import '../scripts/settings';
+</script>

@@ -1,0 +1,572 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { IMAGES } from '../data/catalog';
+import { getStorefrontState } from '../lib/db';
+import { formatDateShort, money, todayISO } from '../lib/format';
+import { icon } from '../lib/icons';
+import '../styles/storefront.css';
+
+const state = getStorefrontState();
+const dishes = state.dishes;
+const packages = state.packages;
+const categories = state.categories;
+const dataJson = JSON.stringify(state).replace(/</g, '\\u003c');
+
+const popularDishes = dishes.filter((dish) => dish.popular >= 80);
+const categoryLabel = (id: string) => categories.find((c) => c.id === id)?.label ?? id;
+const filters = [
+	{ id: 'all', label: 'All', count: dishes.length },
+	{ id: 'popular', label: 'Best sellers', count: popularDishes.length },
+	...categories.map((cat) => ({
+		id: cat.id,
+		label: cat.label,
+		count: dishes.filter((dish) => dish.category === cat.id).length,
+	})),
+];
+
+const dishImage = (id: string) => dishes.find((dish) => dish.id === id)?.image ?? '';
+const salmonImage = dishImage('miso-salmon');
+const nextDate = todayISO(4);
+const year = new Date().getFullYear();
+
+const tickerItems = [
+	'Seasonal produce',
+	'Scratch-made sauces',
+	'48 hours’ notice',
+	'Delivered ready to serve',
+	'Dietary needs welcome',
+	'Small-batch kitchen',
+];
+---
+
+<Layout
+	title="Mise — Seasonal catering, composed"
+	description="Seasonal catering and meal prep, scaled to your guest list. Build your menu, choose a package, and we'll handle every recipe, ingredient and delivery detail."
+>
+	<div class="site" id="site">
+		<!-- Announcement -->
+		<div class="announce">
+			<div class="container announce-inner">
+				<span class="announce-dot"></span>
+				<span>Now booking spring &amp; summer gatherings</span>
+				<span class="announce-sep"></span>
+				<a href="#packages">See seasonal packages {icon('arrow-right', 13)}</a>
+			</div>
+		</div>
+
+		<!-- Navigation -->
+		<header class="nav" id="nav">
+			<div class="container nav-inner">
+				<a class="brand" href="/" aria-label="Mise — home">
+					<span class="brand-word">mise<span class="brand-dot">.</span></span>
+					<span class="brand-tag">Catering &amp; meal prep</span>
+				</a>
+				<nav class="nav-links" aria-label="Primary">
+					<a href="#menu">Menu</a>
+					<a href="#packages">Packages</a>
+					<a href="#how">How it works</a>
+					<a href="#kitchen">Our kitchen</a>
+				</nav>
+				<div class="nav-actions">
+					<a class="nav-kitchen" href="/admin">{icon('chef', 16)} Kitchen portal</a>
+					<button class="cart-btn" type="button" data-action="open-cart" aria-label="Open your order">
+						{icon('bag', 18)}
+						<span class="cart-btn-label">Your order</span>
+						<span class="cart-count" id="cartCount" hidden>0</span>
+					</button>
+					<details class="mobile-menu" id="mobileMenu">
+						<summary class="icon-btn" aria-label="Browse links">{icon('list', 20)}</summary>
+						<div class="mobile-menu-panel">
+							<a href="#menu">Menu</a>
+							<a href="#packages">Packages</a>
+							<a href="#how">How it works</a>
+							<a href="#kitchen">Our kitchen</a>
+							<a href="/admin">{icon('chef', 16)} Kitchen portal</a>
+						</div>
+					</details>
+				</div>
+			</div>
+		</header>
+
+		<main>
+			<!-- Hero -->
+			<section class="hero">
+				<div class="container hero-grid">
+					<div class="hero-copy">
+						<span class="eyebrow reveal">Seasonal catering · Portland</span>
+						<h1 class="reveal" style="--delay: 60ms">
+							Gather well.<br /><em class="serif-italic">Eat beautifully.</em>
+						</h1>
+						<p class="hero-lead reveal" style="--delay: 120ms">
+							Seasonal menus, fully prepped and scaled to your guest list — from an intimate
+							dinner party to a 200-seat launch.
+						</p>
+						<div class="hero-actions reveal" style="--delay: 180ms">
+							<a href="#menu" class="btn btn-primary btn-lg">
+								Build your menu {icon('arrow-right', 18)}
+							</a>
+							<a href="#packages" class="btn btn-outline btn-lg">Explore packages</a>
+						</div>
+						<div class="hero-proof reveal" style="--delay: 240ms">
+							<div class="proof-avatars" aria-hidden="true">
+								<span class="proof-avatar proof-avatar--a">PM</span>
+								<span class="proof-avatar proof-avatar--b">LE</span>
+								<span class="proof-avatar proof-avatar--c">NH</span>
+							</div>
+							<div>
+								<div class="proof-stars" aria-label="Rated 4.9 out of 5">
+									{[1, 2, 3, 4, 5].map(() => icon('star', 14))}
+								</div>
+								<p><strong>4.9</strong> from 180+ happy hosts</p>
+							</div>
+						</div>
+					</div>
+
+					<div class="hero-visual reveal" style="--delay: 150ms">
+						<div class="hero-blob" aria-hidden="true"></div>
+						<div class="hero-sun" aria-hidden="true"></div>
+						<figure class="hero-photo">
+							<img
+								src={IMAGES.hero}
+								alt="A colourful seasonal table spread of shared dishes, waffles and fresh fruit"
+								width="1300"
+								height="1500"
+								fetchpriority="high"
+							/>
+						</figure>
+						<div class="float-card float-card--top">
+							<span class="float-icon">{icon('calendar', 18)}</span>
+							<div>
+								<small>Next available</small>
+								<strong>{formatDateShort(nextDate)} · evening</strong>
+							</div>
+						</div>
+						<div class="float-card float-card--bottom">
+							<div class="float-thumb">
+								<img src={salmonImage} alt="" width="64" height="64" loading="lazy" />
+							</div>
+							<div>
+								<small>Most loved this week</small>
+								<strong>Miso-Glazed Salmon</strong>
+								<span class="float-rating">{icon('star', 12)} 4.9 · 94 orders</span>
+							</div>
+						</div>
+						<div class="hero-note" aria-hidden="true">
+							<span>mise en place</span>
+							<svg viewBox="0 0 80 50" fill="none" stroke="currentColor" stroke-width="1.2">
+								<path d="M4 44C20 30 36 20 72 12" stroke-linecap="round"></path>
+								<path d="M62 9 72 12 68 22" stroke-linecap="round" stroke-linejoin="round"></path>
+							</svg>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Ticker -->
+			<div class="ticker" aria-hidden="true">
+				<div class="ticker-track">
+					{Array.from({ length: 2 }).map(() => (
+						<>
+							{tickerItems.map((item) => (
+								<span class="ticker-item">
+									{icon('sparkle', 16)} {item}
+								</span>
+							))}
+						</>
+					))}
+				</div>
+			</div>
+
+			<!-- Menu -->
+			<section class="menu-section" id="menu">
+				<div class="container">
+					<div class="section-head">
+						<div>
+							<span class="eyebrow reveal">The seasonal menu</span>
+							<h2 class="reveal" style="--delay: 60ms">
+								Cooked from scratch,<br /><em class="serif-italic">scaled to your table.</em>
+							</h2>
+						</div>
+						<p class="section-lead reveal" style="--delay: 120ms">
+							Every dish is made in our kitchen, then chilled, packed and labelled for your
+							event. Prices are per serving; mix and match as you like.
+						</p>
+					</div>
+
+					<div class="menu-toolbar reveal">
+						<div class="filter-pills" role="group" aria-label="Filter the menu">
+							{filters.map((filter, index) => (
+								<button
+									type="button"
+									class:list={['filter-pill', { 'is-active': index === 0 }]}
+									data-filter={filter.id}
+									aria-pressed={index === 0 ? 'true' : 'false'}
+								>
+									{filter.label}
+									<span class="filter-count">{filter.count}</span>
+								</button>
+							))}
+						</div>
+						<span class="menu-count" id="menuCount">{dishes.length} dishes</span>
+					</div>
+
+					<div class="menu-grid" id="menuGrid">
+						{dishes.map((dish, index) => (
+							<article
+								class="dish-card reveal"
+								data-category={dish.category}
+								data-popular={dish.popular}
+								data-dish-id={dish.id}
+								style={`--delay: ${(index % 3) * 70}ms`}
+							>
+								<div class="dish-media">
+									<button
+										type="button"
+										class="dish-media-btn"
+										data-action="open-dish"
+										data-id={dish.id}
+										aria-label={`View ${dish.name}`}
+									>
+										<img
+											src={dish.image}
+											alt={dish.name}
+											width="640"
+											height="480"
+											loading="lazy"
+										/>
+									</button>
+									{dish.badge && <span class="dish-badge">{dish.badge}</span>}
+									<button
+										type="button"
+										class="quick-add"
+										data-action="quick-add"
+										data-id={dish.id}
+										aria-label={`Quick add ${dish.name}, 8 servings`}
+									>
+										{icon('plus', 15)} <span>Add</span>
+									</button>
+								</div>
+								<div class="dish-info">
+									<div class="dish-meta">
+										<span>{categoryLabel(dish.category)}</span>
+										<span class="dish-price">
+											{money(dish.price)} <small>/ serving</small>
+										</span>
+									</div>
+									<h3>
+										<button type="button" data-action="open-dish" data-id={dish.id}>
+											{dish.name}
+										</button>
+									</h3>
+									<p>{dish.description}</p>
+									<div class="dish-tags">
+										{dish.tags.map((tag) => (
+											<span>{tag}</span>
+										))}
+									</div>
+								</div>
+							</article>
+						))}
+
+						<article class="menu-cta reveal" id="menuCta">
+							<div class="menu-cta-art" aria-hidden="true">
+								{icon('sparkle', 22)}
+							</div>
+							<span class="eyebrow eyebrow--light">Something bespoke?</span>
+							<h3>Have a menu in mind?</h3>
+							<p>
+								Tell us the occasion, the table and the dietary details. We'll help shape a
+								menu that feels like you.
+							</p>
+							<a href="mailto:hello@misekitchen.example?subject=Custom%20catering%20menu" class="btn btn-light">
+								Talk to our kitchen {icon('arrow-up-right', 16)}
+							</a>
+						</article>
+					</div>
+
+					<p class="menu-footnote reveal">
+						{icon('leaf', 16)}
+						Allergens and dietary needs? Add a note when you order — our kitchen confirms every
+						detail before we cook.
+					</p>
+				</div>
+			</section>
+
+			<!-- Packages -->
+			<section class="packages-section" id="packages">
+				<div class="packages-glow" aria-hidden="true"></div>
+				<div class="container">
+					<div class="section-head section-head--light">
+						<div>
+							<span class="eyebrow eyebrow--light reveal">Curated packages</span>
+							<h2 class="reveal" style="--delay: 60ms">
+								Let us <em class="serif-italic">set the table.</em>
+							</h2>
+						</div>
+						<p class="section-lead reveal" style="--delay: 120ms">
+							Can't decide? Start with one of our three house spreads. Each one is built for
+							sharing, scaled to your guest count and ready to serve.
+						</p>
+					</div>
+
+					<div class="packages-grid">
+						{packages.map((pkg, index) => {
+							const shown = pkg.includes.slice(0, 5);
+							const extra = pkg.includes.length - shown.length;
+							return (
+								<article class="package-card reveal" style={`--delay: ${index * 90}ms`}>
+									<div class="package-media">
+										<img src={pkg.image} alt={pkg.name} width="900" height="600" loading="lazy" />
+										{pkg.badge && <span class="package-badge">{pkg.badge}</span>}
+										<span class="package-index">0{index + 1}</span>
+									</div>
+									<div class="package-body">
+										<span class="package-tagline">{pkg.tagline}</span>
+										<h3>{pkg.name}</h3>
+										<p class="package-desc">{pkg.description}</p>
+										<div class="package-includes">
+											<span class="package-includes-title">In this spread</span>
+											<ul>
+												{shown.map((entry) => (
+													<li>
+														{icon('check', 14)} {entry.name}
+													</li>
+												))}
+												{extra > 0 && <li class="package-more">+ {extra} more dishes</li>}
+											</ul>
+										</div>
+										<div class="package-foot">
+											<div class="package-price">
+												<strong>{money(pkg.pricePerGuest)}</strong>
+												<span>/ guest</span>
+												<small>
+													For {pkg.minGuests}+ guests · from {money(pkg.pricePerGuest * pkg.minGuests)}
+												</small>
+											</div>
+											<button
+												type="button"
+												class="btn btn-primary btn-sm"
+												data-action="add-package"
+												data-id={pkg.id}
+											>
+												{icon('plus', 15)} Add package
+											</button>
+										</div>
+									</div>
+								</article>
+							);
+						})}
+					</div>
+
+					<div class="packages-perks reveal">
+						<div class="perk">{icon('truck', 18)} <span>Delivery in Portland metro · free over $600</span></div>
+						<div class="perk">{icon('leaf', 18)} <span>Vegetarian and gluten-free swaps on request</span></div>
+						<div class="perk">{icon('chef', 18)} <span>Reheat-and-serve prep sheets in every box</span></div>
+					</div>
+				</div>
+			</section>
+
+			<!-- How it works -->
+			<section class="how-section" id="how">
+				<div class="container how-grid">
+					<div class="how-intro reveal">
+						<span class="eyebrow">From your list to our kitchen</span>
+						<h2>One order.<br /><em class="serif-italic">Every detail handled.</em></h2>
+						<p>
+							Behind the scenes, every order is connected to our recipes, stock and market
+							list. Nothing is guessed; everything is scaled.
+						</p>
+						<div class="how-mini-stats">
+							<div><strong>48h</strong><span>minimum notice</span></div>
+							<div><strong>100%</strong><span>made in-house</span></div>
+							<div><strong>0</strong><span>guesswork</span></div>
+						</div>
+						<a href="#menu" class="link-arrow">Start building your order {icon('arrow-right', 16)}</a>
+					</div>
+
+					<ol class="how-steps">
+						<li class="how-step reveal">
+							<span class="step-num">01</span>
+							<div class="step-copy">
+								<h3>Pick your spread</h3>
+								<p>
+									Choose dishes or a curated package and tell us your guest count, date and
+									whether you'd like delivery or pickup.
+								</p>
+							</div>
+							<span class="step-icon">{icon('bag', 20)}</span>
+						</li>
+						<li class="how-step reveal" style="--delay: 80ms">
+							<span class="step-num">02</span>
+							<div class="step-copy">
+								<h3>We scale every recipe</h3>
+								<p>
+									Your serving counts are multiplied against each per-serving recipe, so every
+									batch is exact — from salmon to sesame seeds.
+								</p>
+								<div class="step-formula" aria-hidden="true">
+									<span>18 servings</span>
+									<i>×</i>
+									<span>180 g salmon</span>
+									<i>=</i>
+									<b>3.24 kg</b>
+								</div>
+							</div>
+							<span class="step-icon">{icon('book', 20)}</span>
+						</li>
+						<li class="how-step reveal" style="--delay: 160ms">
+							<span class="step-num">03</span>
+							<div class="step-copy">
+								<h3>Prepped, packed &amp; delivered</h3>
+								<p>
+									We check stock, buy only what's missing, and prep to the exact totals. Your
+									order arrives labelled, chilled and ready to serve.
+								</p>
+							</div>
+							<span class="step-icon">{icon('truck', 20)}</span>
+						</li>
+					</ol>
+				</div>
+			</section>
+
+			<!-- Kitchen story -->
+			<section class="kitchen-section" id="kitchen">
+				<div class="container kitchen-grid">
+					<div class="kitchen-visual reveal">
+						<figure class="kitchen-photo">
+							<img
+								src={IMAGES.kitchen}
+								alt="Two chefs laughing while preparing food together in a bright kitchen"
+								width="1100"
+								height="820"
+								loading="lazy"
+							/>
+						</figure>
+						<blockquote class="kitchen-quote">
+							<span class="quote-mark" aria-hidden="true">“</span>
+							<p>
+								The salmon arrived perfect, the labels were spot-on, and I actually got to
+								enjoy my own party.
+							</p>
+							<footer>
+								<strong>Priya M.</strong>
+								<span>40th birthday · 24 guests</span>
+							</footer>
+						</blockquote>
+					</div>
+					<div class="kitchen-copy reveal" style="--delay: 100ms">
+						<span class="eyebrow">Meet the kitchen</span>
+						<h2>Cooked by people who care about <em class="serif-italic">the details.</em></h2>
+						<p>
+							Mise began with a simple idea: great catering should feel effortless — for the
+							host and for the kitchen. So we built our own system that links every order to
+							its recipes, stock and market list.
+						</p>
+						<p>
+							That means your guest count isn't a guess. Every ingredient is scaled to the
+							serving, every shortfall is caught before we cook, and nothing arrives that you
+							don't need.
+						</p>
+						<div class="kitchen-stats">
+							<div><strong>180+</strong><span>gatherings hosted</span></div>
+							<div><strong>100%</strong><span>made from scratch</span></div>
+							<div><strong>&lt; 2 hr</strong><span>average reply time</span></div>
+						</div>
+						<div class="kitchen-sign">
+							<span class="signature">Maya Chen</span>
+							<span>Founder &amp; Head of Kitchen</span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Closing CTA -->
+			<section class="cta-section">
+				<div class="cta-ring cta-ring--one" aria-hidden="true"></div>
+				<div class="cta-ring cta-ring--two" aria-hidden="true"></div>
+				<div class="container cta-inner reveal">
+					<div>
+						<span class="eyebrow eyebrow--light">Let's gather</span>
+						<h2>Hungry for a <em class="serif-italic">better gathering?</em></h2>
+						<p>
+							Tell us your date and guest count. We'll take care of the rest — down to the
+							last lemon.
+						</p>
+					</div>
+					<div class="cta-actions">
+						<a href="#menu" class="btn btn-light btn-lg">Build your menu {icon('arrow-right', 18)}</a>
+						<a href="mailto:hello@misekitchen.example" class="btn btn-outline-light btn-lg">
+							Talk to our kitchen
+						</a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<!-- Footer -->
+		<footer class="footer">
+			<div class="container footer-grid">
+				<div class="footer-brand">
+					<a class="brand brand--light" href="/" aria-label="Mise — home">
+						<span class="brand-word">mise<span class="brand-dot">.</span></span>
+						<span class="brand-tag">Catering &amp; meal prep</span>
+					</a>
+					<p>
+						Seasonal menus, composed with care and scaled to your table. Made in small batches
+						in our Portland kitchen.
+					</p>
+				</div>
+				<div class="footer-col">
+					<h4>Explore</h4>
+					<a href="#menu">Seasonal menu</a>
+					<a href="#packages">Curated packages</a>
+					<a href="#how">How it works</a>
+					<a href="#kitchen">Our kitchen</a>
+				</div>
+				<div class="footer-col">
+					<h4>Visit the kitchen</h4>
+					<p>48 Foundry Lane<br />Portland, OR 97209</p>
+					<p>Mon–Fri · 8am–6pm<br />Sat · 9am–2pm</p>
+				</div>
+				<div class="footer-col">
+					<h4>Say hello</h4>
+					<a href="mailto:hello@misekitchen.example">hello@misekitchen.example</a>
+					<a href="tel:+15035550140">(503) 555-0140</a>
+					<a class="footer-portal" href="/admin">{icon('chef', 15)} Open kitchen portal</a>
+				</div>
+			</div>
+			<div class="container footer-bottom">
+				<span>© {year} Mise Kitchen Co. Made with care in Portland.</span>
+				<span>Seasonal menus · Small-batch kitchen · Fully composed</span>
+			</div>
+		</footer>
+	</div>
+
+	<!-- Dish detail modal -->
+	<div class="dish-modal-layer" id="dishModal" hidden></div>
+
+	<!-- Order drawer -->
+	<div class="cart-layer" id="cartLayer" hidden>
+		<div class="cart-scrim" data-action="close-cart" aria-hidden="true"></div>
+		<aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+			<div class="cart-head">
+				<div>
+					<span class="cart-eyebrow" id="cartEyebrow">Your order</span>
+					<h2 id="cartTitle">Your order</h2>
+				</div>
+				<button class="modal-close" type="button" data-action="close-cart" aria-label="Close order panel">
+					{icon('x', 20)}
+				</button>
+			</div>
+			<div class="cart-body" id="cartBody"></div>
+			<div class="cart-foot" id="cartFoot"></div>
+		</aside>
+	</div>
+
+	<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+	<script is:inline type="application/json" id="storefrontData" set:html={dataJson}></script>
+	<script>
+		import '../scripts/storefront';
+	</script>
+</Layout>

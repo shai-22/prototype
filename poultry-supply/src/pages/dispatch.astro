@@ -1,0 +1,41 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import '../styles/dispatch.css';
+---
+
+<AppLayout title="Dispatch" active="dispatch">
+	<div class="page dispatch-page">
+		<header class="page-head">
+			<div>
+				<p class="eyebrow">
+					<svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg>
+					Dispatch &amp; proof of delivery
+				</p>
+				<h1>Dispatch board</h1>
+				<p class="page-sub">Move bulk feed and supply drops from scheduled to on the road to delivered. Proof of delivery records who signed, deducts stock, logs COD collection and posts charge-to-account invoices to the utang ledger.</p>
+			</div>
+			<div class="page-actions">
+				<a class="btn btn-ghost" href="/credit">
+					<svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+					Utang ledger
+				</a>
+				<button class="btn btn-primary" id="new-delivery" type="button">
+					<svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+					Schedule delivery
+				</button>
+			</div>
+		</header>
+
+		<section class="disp-kpis" id="disp-kpis" aria-label="Dispatch summary"></section>
+
+		<section class="board" id="board" aria-label="Delivery board">
+			<div class="board-col" data-col="Scheduled"></div>
+			<div class="board-col col-out" data-col="Out for delivery"></div>
+			<div class="board-col col-done" data-col="Delivered"></div>
+		</section>
+	</div>
+</AppLayout>
+
+<script>
+	import '../scripts/dispatch';
+</script>

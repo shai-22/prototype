@@ -1,0 +1,74 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import '../styles/procurement.css';
+---
+
+<AppLayout title="Procurement" active="procurement">
+	<div class="page procurement-page">
+		<header class="page-head">
+			<div>
+				<p class="eyebrow">
+					<svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg>
+					Purchasing &amp; receiving
+				</p>
+				<h1>Procurement</h1>
+				<p class="page-sub">Raise purchase orders for low-stock feed and vet items, track incoming deliveries, and receive them against the actual delivery receipt — updating stock, lot expiry and moving cost in one step.</p>
+			</div>
+			<div class="page-actions">
+				<a class="btn btn-ghost" href="/inventory">
+					<svg class="icon" aria-hidden="true"><use href="#i-box"></use></svg>
+					Stock room
+				</a>
+				<button class="btn btn-primary" id="new-po" type="button">
+					<svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+					New purchase order
+				</button>
+			</div>
+		</header>
+
+		<section class="proc-kpis" id="proc-kpis" aria-label="Procurement summary"></section>
+
+		<div class="proc-layout">
+			<div class="proc-main">
+				<section class="card" aria-label="Purchase orders">
+					<div class="po-toolbar">
+						<div class="seg" id="po-tabs" role="tablist" aria-label="Filter purchase orders by status">
+							<button type="button" class="active" data-status="All" role="tab" aria-selected="true">All <span class="tab-count" data-count="All">0</span></button>
+							<button type="button" data-status="Scheduled" role="tab" aria-selected="false">Scheduled <span class="tab-count" data-count="Scheduled">0</span></button>
+							<button type="button" data-status="In transit" role="tab" aria-selected="false">In transit <span class="tab-count" data-count="In transit">0</span></button>
+							<button type="button" data-status="Received" role="tab" aria-selected="false">Received <span class="tab-count" data-count="Received">0</span></button>
+						</div>
+						<a class="text-link" href="/inventory">Check stock levels <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+					</div>
+					<div class="po-list" id="po-list"></div>
+				</section>
+			</div>
+
+			<aside class="proc-side">
+				<section class="card" aria-label="Reorder suggestions">
+					<div class="card-head">
+						<div>
+							<h2>Reorder suggestions</h2>
+							<p>Below reorder point right now</p>
+						</div>
+					</div>
+					<div class="reorder-list" id="reorder-list"></div>
+				</section>
+
+				<section class="card" aria-label="Suppliers">
+					<div class="card-head">
+						<div>
+							<h2>Suppliers</h2>
+							<p>Terms and on-time delivery record</p>
+						</div>
+					</div>
+					<div class="supplier-list" id="supplier-list"></div>
+				</section>
+			</aside>
+		</div>
+	</div>
+</AppLayout>
+
+<script>
+	import '../scripts/procurement';
+</script>

@@ -1,0 +1,60 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import '../styles/credit.css';
+---
+
+<AppLayout title="Credit & Utang" active="credit">
+	<div class="page credit-page">
+		<header class="page-head">
+			<div>
+				<p class="eyebrow">
+					<svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+					Farm credit &amp; utang
+				</p>
+				<h1>Utang ledger</h1>
+				<p class="page-sub">Every sack taken on credit, every partial bayad, and who is running past due — tracked per farm, allocated oldest-invoice-first, and ready to print as a statement of account.</p>
+			</div>
+			<div class="page-actions">
+				<a class="btn btn-ghost" href="/pos">
+					<svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg>
+					New utang sale
+				</a>
+				<button class="btn btn-primary" id="record-payment-top" type="button">
+					<svg class="icon" aria-hidden="true"><use href="#i-cash"></use></svg>
+					Record payment
+				</button>
+			</div>
+		</header>
+
+		<section class="credit-kpis" id="credit-kpis" aria-label="Credit summary"></section>
+
+		<section class="card credit-aging" aria-label="Receivables aging">
+			<div class="credit-aging-head">
+				<div>
+					<h2>Receivables aging</h2>
+					<p>Outstanding utang grouped by how long it has been past due</p>
+				</div>
+				<span class="badge badge-neutral" id="aging-asof">As of today</span>
+			</div>
+			<div class="bucket-grid" id="bucket-grid"></div>
+		</section>
+
+		<div class="credit-layout">
+			<section class="card" aria-label="Farm accounts">
+				<div class="card-head">
+					<div>
+						<h2>Farm accounts</h2>
+						<p id="farm-list-sub">Select a farm to open its ledger</p>
+					</div>
+				</div>
+				<div class="farm-list" id="farm-list"></div>
+			</section>
+
+			<section class="card credit-detail-card" id="credit-detail" aria-label="Farm ledger"></section>
+		</div>
+	</div>
+</AppLayout>
+
+<script>
+	import '../scripts/credit';
+</script>

@@ -1,0 +1,238 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/fraunces';
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	active: 'dashboard' | 'pos' | 'inventory' | 'credit' | 'procurement' | 'dispatch' | 'settings';
+}
+
+const { title, active } = Astro.props;
+
+const navGroups = [
+	{
+		label: 'Counter',
+		items: [
+			{ id: 'dashboard', href: '/', label: 'Dashboard', icon: 'dashboard', badge: '' },
+			{ id: 'pos', href: '/pos', label: 'Counter POS', icon: 'cart', badge: '' },
+			{ id: 'inventory', href: '/inventory', label: 'Inventory', icon: 'box', badge: 'inventory' },
+		],
+	},
+	{
+		label: 'Back office',
+		items: [
+			{ id: 'credit', href: '/credit', label: 'Credit & Utang', icon: 'book', badge: 'credit' },
+			{ id: 'procurement', href: '/procurement', label: 'Procurement', icon: 'truck', badge: 'procurement' },
+			{ id: 'dispatch', href: '/dispatch', label: 'Dispatch', icon: 'route', badge: 'dispatch' },
+		],
+	},
+	{
+		label: 'Store admin',
+		items: [{ id: 'settings', href: '/settings', label: 'Settings', icon: 'gear', badge: '' }],
+	},
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="HIKARI Supply OS — a poultry supply and animal feed store operations prototype by HIRAIYA Team HIKARI." />
+		<meta name="theme-color" content="#0f2e22" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>{title} · HIKARI Supply OS</title>
+		<style is:inline>
+			html:not(.authed) body { visibility: hidden; }
+		</style>
+		<script is:inline>
+			(function () {
+				var ok = false;
+				try {
+					var a = JSON.parse(localStorage.getItem('hikari-auth-v1') || 'null');
+					var s = JSON.parse(sessionStorage.getItem('hikari-session-v1') || 'null');
+					if (a && s && s.fp === String(a.hash || '').slice(0, 16) && s.expiresAt > Date.now()) {
+						ok = true;
+						document.documentElement.classList.add('authed');
+					}
+				} catch (e) {}
+				if (!ok) {
+					var stale = !!(s && ((s.expiresAt && s.expiresAt <= Date.now()) || (a && s.fp !== String(a.hash || '').slice(0, 16))));
+					var next = location.pathname + location.search;
+					location.replace('/login?next=' + encodeURIComponent(next) + (stale ? '&reason=expired' : ''));
+				}
+			})();
+		</script>
+	</head>
+	<body>
+		<!-- Icon sprite -->
+		<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+			<symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+			<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L20.5 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></symbol>
+			<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 8.2L12 13l8.7-4.8"/><path d="M12 13v8"/></symbol>
+			<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H7a2 2 0 0 1-2-2V4z"/><path d="M5 17h14"/><path d="M9 8h6"/></symbol>
+			<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></symbol>
+			<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h6.5"/></symbol>
+			<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></symbol>
+			<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+			<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+			<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+			<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+			<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+			<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 9v5"/><path d="M12 17.5v.2"/></symbol>
+			<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+			<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+			<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+			<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+			<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+			<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+			<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+			<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+			<symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+			<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+			<symbol id="i-trend-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+			<symbol id="i-trend-down" viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></symbol>
+			<symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
+			<symbol id="i-gcash" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18h3"/></symbol>
+			<symbol id="i-split" viewBox="0 0 24 24"><path d="M4 7h13M14 4l3 3-3 3M20 17H7M10 14l-3 3 3 3"/></symbol>
+			<symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 14h2"/><path d="M6 6l9-3v3"/></symbol>
+			<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+			<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+			<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+			<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z"/><path d="M14 7l3 3"/></symbol>
+			<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8v.1"/></symbol>
+			<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+			<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5z"/></symbol>
+			<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 20c0-8 5-13 14-15-1 9-6 14-14 15z"/><path d="M5 20c3-6 7-9 11-11"/></symbol>
+			<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M12 8v6M9 11h6"/></symbol>
+			<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5L14 13l-3-3 3.5-3.5z"/></symbol>
+			<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l2.2 6.2L20.5 11l-6.3 1.8L12 19l-2.2-6.2L3.5 11l6.3-1.8L12 3z"/></symbol>
+			<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+			<symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="M15 8l4 4-4 4M19 12H9"/></symbol>
+			<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+			<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></symbol>
+		</svg>
+
+		<a class="skip-link" href="#main">Skip to content</a>
+
+		<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+			<a class="brand" href="/" aria-label="HIKARI Supply OS home">
+				<span class="brand-mark" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none">
+						<circle cx="12" cy="12" r="4" fill="currentColor"/>
+						<path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+					</svg>
+				</span>
+				<span class="brand-copy">
+					<span class="brand-name">HIKARI</span>
+					<span class="brand-sub">Supply OS</span>
+				</span>
+			</a>
+
+			<div class="store-card">
+				<span class="store-avatar" data-store-avatar aria-hidden="true">MP</span>
+				<div class="store-copy">
+					<span class="store-kicker">Current store</span>
+					<strong data-store-name>My Poultry Supply</strong>
+					<span class="store-loc" data-store-location>Store profile</span>
+				</div>
+			</div>
+
+			<nav class="side-nav">
+				{navGroups.map((group) => (
+					<div class="nav-group">
+						<p class="nav-label">{group.label}</p>
+						<ul>
+							{group.items.map((item) => (
+								<li>
+									<a class:list={['nav-item', { active: active === item.id }]} href={item.href} aria-current={active === item.id ? 'page' : undefined}>
+										<svg class="icon" aria-hidden="true"><use href={`#i-${item.icon}`}></use></svg>
+										<span>{item.label}</span>
+										{item.badge && <span class="nav-badge" data-badge={item.badge} hidden>0</span>}
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				))}
+			</nav>
+
+			<div class="sidebar-foot">
+				<div class="shift-pill">
+					<span class="live-dot" aria-hidden="true"></span>
+					<div>
+						<strong>Counter open</strong>
+						<span data-shift-line>Morning shift</span>
+					</div>
+				</div>
+				<div class="sidebar-links">
+					<button class="reset-link" id="load-sample" type="button">
+						<svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg>
+						Load sample data
+					</button>
+					<button class="reset-link" id="sign-out" type="button">
+						<svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>
+						Sign out
+					</button>
+				</div>
+				<p class="build-note"><span>HIRAIYA · Team HIKARI</span><br />Validation prototype for Team MIRAI</p>
+			</div>
+		</aside>
+		<button class="sidebar-scrim" type="button" aria-label="Close navigation"></button>
+
+		<div class="shell-main">
+			<header class="topbar">
+				<div class="topbar-left">
+					<button class="icon-btn menu-btn" type="button" data-menu-toggle aria-label="Open navigation">
+						<svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+					</button>
+					<div class="crumbs">
+						<span data-store-short>My Poultry</span>
+						<svg class="icon crumb-sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+						<strong>{title}</strong>
+					</div>
+				</div>
+				<div class="topbar-right">
+					<span class="topbar-date">
+						<svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+						<span data-today-label>Today</span>
+					</span>
+					<div class="popover-wrap">
+						<button class="icon-btn bell-btn" type="button" data-bell data-popover="bell-pop" aria-label="Alerts and notifications" aria-expanded="false">
+							<svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>
+							<span class="bell-count" data-bell-count hidden>0</span>
+						</button>
+						<div class="popover bell-pop" id="bell-pop" hidden>
+							<div class="popover-head">
+								<strong>Needs attention</strong>
+								<a href="/inventory">Stock room</a>
+							</div>
+							<div class="bell-list" id="bell-list"></div>
+						</div>
+					</div>
+					<div class="profile-chip">
+						<span class="avatar" data-owner-initials aria-hidden="true">OW</span>
+						<span class="profile-text">
+							<strong data-owner-name>Store Owner</strong>
+							<span>Owner · Counter 1</span>
+						</span>
+					</div>
+				</div>
+			</header>
+
+			<main class="page-wrap" id="main">
+				<slot />
+			</main>
+		</div>
+	</body>
+</html>
+
+<style is:global>
+	.svg-sprite {
+		position: absolute;
+		width: 0;
+		height: 0;
+		overflow: hidden;
+	}
+</style>

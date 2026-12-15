@@ -1,0 +1,68 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import '../styles/pos.css';
+---
+
+<AppLayout title="Counter POS" active="pos">
+	<div class="page pos-page">
+		<header class="page-head">
+			<div>
+				<p class="eyebrow">
+					<span class="live-dot" aria-hidden="true"></span>
+					Counter 01 · Morning shift
+				</p>
+				<h1>Counter sale</h1>
+				<p class="page-sub">Sell by whole sack or tingi from the same stock, take cash, GCash, split or utang, and print the receipt — all on one screen.</p>
+			</div>
+			<div class="page-head-actions pos-head-meta">
+				<div class="pos-today">
+					<span>Today so far</span>
+					<strong id="pos-today-total">₱0</strong>
+					<small id="pos-today-count">No receipts yet</small>
+				</div>
+				<a class="btn btn-ghost" href="/inventory">
+					<svg class="icon" aria-hidden="true"><use href="#i-box"></use></svg>
+					Stock room
+				</a>
+			</div>
+		</header>
+
+		<div class="pos-layout">
+			<section class="pos-catalog" aria-label="Product catalog">
+				<div class="card pos-toolbar">
+					<div class="input-group pos-search">
+						<svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+						<input class="input" id="pos-search" type="search" placeholder="Search feed, vaccine, brand or SKU…" autocomplete="off" aria-label="Search products" />
+					</div>
+					<div class="chip-row" id="pos-cats" role="group" aria-label="Filter by category">
+						<button class="filter-chip active" type="button" data-cat="All">All <span class="count" data-cat-count="All">0</span></button>
+						<button class="filter-chip" type="button" data-cat="Feeds">Feeds <span class="count" data-cat-count="Feeds">0</span></button>
+						<button class="filter-chip" type="button" data-cat="Vet Supplies">Vet <span class="count" data-cat-count="Vet Supplies">0</span></button>
+						<button class="filter-chip" type="button" data-cat="Equipment">Equipment <span class="count" data-cat-count="Equipment">0</span></button>
+					</div>
+				</div>
+
+				<div class="product-grid" id="product-grid"></div>
+
+				<p class="pos-hint">
+					<svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+					<span>Tap a price to add it to the order. When a tingi sale runs past the loose stock on hand, the system opens a whole sack automatically and keeps the remainder as loose stock.</span>
+				</p>
+			</section>
+
+			<aside class="pos-ticket" id="pos-ticket" aria-label="Current order"></aside>
+		</div>
+	</div>
+
+	<div class="pos-mobile-bar" id="pos-mobile-bar" hidden>
+		<div class="pos-mobile-bar-copy">
+			<span id="pos-mobile-count">0 items in order</span>
+			<strong id="pos-mobile-total">₱0</strong>
+		</div>
+		<button class="btn btn-amber btn-sm" type="button" id="pos-mobile-review">Review order</button>
+	</div>
+</AppLayout>
+
+<script>
+	import '../scripts/pos';
+</script>
