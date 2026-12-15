@@ -9,6 +9,7 @@ import {
 	safeNext,
 } from '../lib/auth';
 import { applyOnboarding } from '../lib/store';
+import { appPath } from '../lib/routes';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -211,7 +212,7 @@ $('erase-local').addEventListener('click', () => {
 	const sure = window.confirm('Erase the owner account and every product, customer and transaction saved in this browser? This cannot be undone.');
 	if (!sure) return;
 	eraseEverything();
-	window.location.href = '/login?reason=reset';
+	window.location.href = appPath('/login?reason=reset');
 });
 
 /* ------------------------------- Boot -------------------------------- */

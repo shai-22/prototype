@@ -35,6 +35,7 @@ import {
 	type AuthRecord,
 } from '../lib/auth';
 import { closeModal, icon, initShell, openConfirm, openModal, toast, updateShell } from '../lib/ui';
+import { appPath } from '../lib/routes';
 
 type Tab = 'store' | 'products' | 'customers' | 'suppliers' | 'security' | 'data';
 const TABS: Tab[] = ['store', 'products', 'customers', 'suppliers', 'security', 'data'];
@@ -1106,7 +1107,7 @@ function handleDataAction(action: string): void {
 			tone: 'danger',
 			onConfirm: () => {
 				resetDemoData();
-				window.location.href = '/';
+				window.location.href = appPath('/');
 			},
 		});
 	} else if (action === 'wipe') {
@@ -1117,7 +1118,7 @@ function handleDataAction(action: string): void {
 			tone: 'danger',
 			onConfirm: () => {
 				resetStoreData(true);
-				window.location.href = '/settings?tab=data';
+				window.location.href = appPath('/settings?tab=data');
 			},
 		});
 	} else if (action === 'nuke') {
@@ -1128,7 +1129,7 @@ function handleDataAction(action: string): void {
 			tone: 'danger',
 			onConfirm: () => {
 				eraseEverything();
-				window.location.href = '/login';
+				window.location.href = appPath('/login');
 			},
 		});
 	}
@@ -1203,7 +1204,7 @@ view.addEventListener('click', (e) => {
 			tone: 'danger',
 			onConfirm: () => {
 				logout();
-				window.location.href = '/login?reason=signout';
+				window.location.href = appPath('/login?reason=signout');
 			},
 		});
 		return;

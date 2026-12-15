@@ -1,5 +1,6 @@
 ---
 import AppLayout from '../layouts/AppLayout.astro';
+import { appPath } from '../lib/routes';
 import '../styles/credit.css';
 ---
 
@@ -15,7 +16,7 @@ import '../styles/credit.css';
 				<p class="page-sub">Every sack taken on credit, every partial bayad, and who is running past due — tracked per farm, allocated oldest-invoice-first, and ready to print as a statement of account.</p>
 			</div>
 			<div class="page-actions">
-				<a class="btn btn-ghost" href="/pos">
+				<a class="btn btn-ghost" href={appPath('/pos')}>
 					<svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg>
 					New utang sale
 				</a>

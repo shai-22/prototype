@@ -3,23 +3,26 @@ import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/fraunces';
 import '../styles/global.css';
 import '../styles/login.css';
+import { appPath } from '../lib/routes';
+const appBase = appPath('/');
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-base={appBase}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content="Sign in to HIKARI Supply OS — poultry supply and animal feed store operations." />
 		<meta name="theme-color" content="#0f2e22" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/svg+xml" href={appPath('/favicon.svg')} />
 		<title>Sign in · HIKARI Supply OS</title>
 		<script is:inline>
 			(function () {
-				var next = '/';
+				var appBase = document.documentElement.dataset.base || '/';
+				var next = appBase;
 				try {
 					var raw = new URLSearchParams(location.search).get('next') || '';
-					if (raw.charAt(0) === '/' && raw.charAt(1) !== '/' && raw.indexOf('/login') !== 0) next = raw;
+					if (raw.charAt(0) === '/' && raw.charAt(1) !== '/' && raw.indexOf(appBase + 'login') !== 0) next = raw;
 				} catch (e) {}
 				var authed = false;
 				try {

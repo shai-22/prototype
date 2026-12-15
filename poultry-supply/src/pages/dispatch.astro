@@ -1,5 +1,6 @@
 ---
 import AppLayout from '../layouts/AppLayout.astro';
+import { appPath } from '../lib/routes';
 import '../styles/dispatch.css';
 ---
 
@@ -15,7 +16,7 @@ import '../styles/dispatch.css';
 				<p class="page-sub">Move bulk feed and supply drops from scheduled to on the road to delivered. Proof of delivery records who signed, deducts stock, logs COD collection and posts charge-to-account invoices to the utang ledger.</p>
 			</div>
 			<div class="page-actions">
-				<a class="btn btn-ghost" href="/credit">
+				<a class="btn btn-ghost" href={appPath('/credit')}>
 					<svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
 					Utang ledger
 				</a>

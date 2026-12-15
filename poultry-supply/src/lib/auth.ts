@@ -3,6 +3,7 @@
    non-cryptographic fallback for insecure contexts) and kept in this browser's
    localStorage. Sessions live in sessionStorage with a sliding idle expiry.
    This is client-side protection for a prototype — production needs a server. */
+import { appPath } from './routes';
 
 export const AUTH_KEY = 'hikari-auth-v1';
 export const SESSION_KEY = 'hikari-session-v1';
@@ -353,7 +354,7 @@ export function eraseEverything(): void {
 
 /** Only allow same-origin relative redirect targets after sign-in. */
 export function safeNext(raw: string | null | undefined): string {
-	if (!raw) return '/';
-	if (!raw.startsWith('/') || raw.startsWith('//') || raw.startsWith('/login')) return '/';
+	if (!raw) return appPath('/');
+	if (!raw.startsWith('/') || raw.startsWith('//') || raw.startsWith(appPath('/login'))) return appPath('/');
 	return raw;
 }

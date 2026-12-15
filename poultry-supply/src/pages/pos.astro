@@ -1,5 +1,6 @@
 ---
 import AppLayout from '../layouts/AppLayout.astro';
+import { appPath } from '../lib/routes';
 import '../styles/pos.css';
 ---
 
@@ -20,7 +21,7 @@ import '../styles/pos.css';
 					<strong id="pos-today-total">₱0</strong>
 					<small id="pos-today-count">No receipts yet</small>
 				</div>
-				<a class="btn btn-ghost" href="/inventory">
+				<a class="btn btn-ghost" href={appPath('/inventory')}>
 					<svg class="icon" aria-hidden="true"><use href="#i-box"></use></svg>
 					Stock room
 				</a>

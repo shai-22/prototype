@@ -1,46 +1,26 @@
-# Astro Starter Kit: Basics
+# HIKARI Supply OS
+
+Poultry supply and animal-feed store operations prototype built with Astro. Store data and the demo owner account are kept in the current browser; there is no shared backend.
+
+## Run locally
+
+From the repository root, with Node.js 22.23.4 or newer:
 
 ```sh
-npm create astro@latest -- --template basics
+npm ci --prefix poultry-supply
+npm --prefix poultry-supply run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Open `http://localhost:4321/prototype/poultry-supply/`.
 
-## 🚀 Project Structure
+To build the static site:
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```sh
+npm --prefix poultry-supply run build
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Deploy to GitHub Pages
 
-## 🧞 Commands
+The `Deploy poultry-supply to GitHub Pages` workflow builds on pushes to `main` that change this app and can also be started manually from the Actions tab. In repository Settings → Pages, set the build and deployment source to **GitHub Actions**. The site is published at `https://shai-22.github.io/prototype/poultry-supply/`.
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Data is browser-local and is not shared or backed up. This prototype's client-side account is not a substitute for production authentication.

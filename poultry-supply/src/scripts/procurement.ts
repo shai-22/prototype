@@ -20,6 +20,7 @@ import {
 	type Supplier,
 } from '../lib/store';
 import { closeModal, icon, initShell, openModal, toast, updateShell } from '../lib/ui';
+import { appPath } from '../lib/routes';
 
 let state: AppState = loadState();
 let poFilter: 'All' | PoStatus = 'All';
@@ -271,8 +272,8 @@ function renderPos(): void {
 				: 'Raise a purchase order for a supplier and it will appear here with its status.';
 		const setupActions = poFilter === 'All' && needsSetup
 			? `<div class="empty-actions">
-					${!state.products.length ? `<a class="btn btn-sm btn-primary" href="/settings?tab=products">${icon('plus')} Add products</a>` : ''}
-					${!state.suppliers.length ? `<a class="btn btn-sm ${state.products.length ? 'btn-primary' : 'btn-ghost'}" href="/settings?tab=suppliers">${icon('plus')} Add suppliers</a>` : ''}
+					${!state.products.length ? `<a class="btn btn-sm btn-primary" href="${appPath('/settings?tab=products')}">${icon('plus')} Add products</a>` : ''}
+					${!state.suppliers.length ? `<a class="btn btn-sm ${state.products.length ? 'btn-primary' : 'btn-ghost'}" href="${appPath('/settings?tab=suppliers')}">${icon('plus')} Add suppliers</a>` : ''}
 				</div>`
 			: '';
 		$('po-list').innerHTML = `<div class="empty-state proc-empty">
@@ -317,7 +318,7 @@ function renderReorder(): void {
 
 function renderSuppliers(): void {
 	if (!state.suppliers.length) {
-		$('supplier-list').innerHTML = `<div class="empty-mini" style="padding:18px 16px">${icon('truck')}<span>No suppliers yet. <a class="text-link" href="/settings?tab=suppliers">Add suppliers in Settings</a> to raise purchase orders.</span></div>`;
+		$('supplier-list').innerHTML = `<div class="empty-mini" style="padding:18px 16px">${icon('truck')}<span>No suppliers yet. <a class="text-link" href="${appPath('/settings?tab=suppliers')}">Add suppliers in Settings</a> to raise purchase orders.</span></div>`;
 		return;
 	}
 	$('supplier-list').innerHTML = state.suppliers.map((s) => `<div class="supplier-row">
@@ -362,8 +363,8 @@ function openPoSetupNeeded(): void {
 		<div class="modal-foot">
 			<span class="foot-left">Saved automatically in this browser.</span>
 			<button class="btn btn-ghost" type="button" data-modal-close>Not now</button>
-			${!state.products.length ? `<a class="btn ${missing.length === 1 ? 'btn-primary' : 'btn-ghost'}" href="/settings?tab=products" style="text-decoration:none">${icon('box')} Add products</a>` : ''}
-			${!state.suppliers.length ? `<a class="btn btn-primary" href="/settings?tab=suppliers" style="text-decoration:none">${icon('plus')} Add suppliers</a>` : ''}
+			${!state.products.length ? `<a class="btn ${missing.length === 1 ? 'btn-primary' : 'btn-ghost'}" href="${appPath('/settings?tab=products')}" style="text-decoration:none">${icon('box')} Add products</a>` : ''}
+			${!state.suppliers.length ? `<a class="btn btn-primary" href="${appPath('/settings?tab=suppliers')}" style="text-decoration:none">${icon('plus')} Add suppliers</a>` : ''}
 		</div>`, { className: 'modal-md', label: 'Setup needed for purchase orders' });
 }
 

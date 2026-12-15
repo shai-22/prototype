@@ -23,6 +23,7 @@ import {
 	type Payment,
 } from '../lib/store';
 import { closeModal, icon, initShell, openModal, toast, updateShell } from '../lib/ui';
+import { appPath } from '../lib/routes';
 
 let state: AppState = loadState();
 let selectedId = state.customers[0]?.id ?? '';
@@ -162,7 +163,7 @@ function renderFarmList(): void {
 			<strong>No farm accounts yet</strong>
 			<p>Add the farms and regulars who buy on utang in Settings. Each account gets a credit limit, payment terms and its own ledger here.</p>
 			<div class="empty-actions">
-				<a class="btn btn-sm btn-primary" href="/settings?tab=customers">${icon('plus')} Add a farm account</a>
+				<a class="btn btn-sm btn-primary" href="${appPath('/settings?tab=customers')}">${icon('plus')} Add a farm account</a>
 			</div>
 		</div>`;
 		return;
@@ -216,8 +217,8 @@ function renderDetail(): void {
 			<strong>No ledger to show yet</strong>
 			<p>Once you add a farm account, its utang invoices, due dates, payments and printable statement of account will appear here.</p>
 			<div class="empty-actions">
-				<a class="btn btn-sm btn-primary" href="/settings?tab=customers">${icon('plus')} Add a farm account</a>
-				<a class="btn btn-sm btn-ghost" href="/pos">${icon('cart')} Open the counter</a>
+				<a class="btn btn-sm btn-primary" href="${appPath('/settings?tab=customers')}">${icon('plus')} Add a farm account</a>
+				<a class="btn btn-sm btn-ghost" href="${appPath('/pos')}">${icon('cart')} Open the counter</a>
 			</div>
 		</div>`;
 		return;

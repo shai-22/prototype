@@ -10,6 +10,7 @@ import {
 	type AppState,
 } from './store';
 import { getValidSession, logout, touchSession } from './auth';
+import { appPath } from './routes';
 
 export function icon(name: string, cls = ''): string {
 	return `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
@@ -154,23 +155,23 @@ function buildAlerts(state: AppState): ShellAlert[] {
 	const alerts: ShellAlert[] = [];
 	for (const p of lowStockProducts(state).slice(0, 3)) {
 		const left = p.kind === 'dual' ? `${p.sacks} sacks + ${p.looseKg} kg loose` : `${p.stock} ${p.unitLabel}s`;
-		alerts.push({ icon: 'box', tone: 'warn', title: `Low stock · ${p.shortName}`, sub: `${left} left — reorder point is ${p.reorderPoint}${p.kind === 'dual' ? ' kg' : ''}`, href: '/inventory' });
+		alerts.push({ icon: 'box', tone: 'warn', title: `Low stock · ${p.shortName}`, sub: `${left} left — reorder point is ${p.reorderPoint}${p.kind === 'dual' ? ' kg' : ''}`, href: appPath('/inventory') });
 	}
 	for (const b of expiringBatches(state, 30).slice(0, 2)) {
-		alerts.push({ icon: 'clock', tone: 'danger', title: `Expiring · ${b.product.shortName}`, sub: `Lot ${b.batch.lot} — ${b.batch.qty} ${b.product.unitLabel}${b.batch.qty === 1 ? '' : 's'}, ${b.label.toLowerCase()}`, href: '/inventory?tab=expiry' });
+		alerts.push({ icon: 'clock', tone: 'danger', title: `Expiring · ${b.product.shortName}`, sub: `Lot ${b.batch.lot} — ${b.batch.qty} ${b.product.unitLabel}${b.batch.qty === 1 ? '' : 's'}, ${b.label.toLowerCase()}`, href: appPath('/inventory?tab=expiry') });
 	}
 	for (const c of overdueCustomers(state).slice(0, 2)) {
 		const overdue = state.invoices
 			.filter((i) => i.customerId === c.id && invoiceBalance(i) > 0 && overdueDays(i, state.demoDate) > 0)
 			.reduce((s, i) => s + invoiceBalance(i), 0);
-		alerts.push({ icon: 'book', tone: 'danger', title: `Overdue utang · ${c.name}`, sub: `${peso(overdue)} past due`, href: `/credit?customer=${c.id}` });
+		alerts.push({ icon: 'book', tone: 'danger', title: `Overdue utang · ${c.name}`, sub: `${peso(overdue)} past due`, href: appPath(`/credit?customer=${c.id}`) });
 	}
 	for (const po of state.purchaseOrders.filter((x) => x.status !== 'Received').slice(0, 2)) {
-		alerts.push({ icon: 'truck', tone: 'info', title: `${po.id} · ${po.status}`, sub: `Expected ${fmtDate(po.expectedDate)}`, href: '/procurement' });
+		alerts.push({ icon: 'truck', tone: 'info', title: `${po.id} · ${po.status}`, sub: `Expected ${fmtDate(po.expectedDate)}`, href: appPath('/procurement') });
 	}
 	for (const d of state.deliveries.filter((x) => x.status === 'Out for delivery').slice(0, 2)) {
 		const c = state.customers.find((x) => x.id === d.customerId);
-		alerts.push({ icon: 'route', tone: 'info', title: `On the road · ${d.id}`, sub: `${c?.name ?? 'Customer'} · ${d.driver}`, href: '/dispatch' });
+		alerts.push({ icon: 'route', tone: 'info', title: `On the road · ${d.id}`, sub: `${c?.name ?? 'Customer'} · ${d.driver}`, href: appPath('/dispatch') });
 	}
 	return alerts;
 }
@@ -258,7 +259,7 @@ function startSessionWatch(): void {
 		if (!getValidSession()) {
 			logout();
 			const next = window.location.pathname + window.location.search;
-			window.location.replace(`/login?reason=expired&next=${encodeURIComponent(next)}`);
+			window.location.replace(appPath(`/login?reason=expired&next=${encodeURIComponent(next)}`));
 		}
 	}, 15_000);
 }
@@ -297,7 +298,7 @@ export function initShell(state: AppState): void {
 				tone: 'danger',
 				onConfirm: () => {
 					resetDemoData();
-					window.location.href = '/';
+					window.location.href = appPath('/');
 				},
 			});
 		});
@@ -313,7 +314,7 @@ export function initShell(state: AppState): void {
 				tone: 'danger',
 				onConfirm: () => {
 					logout();
-					window.location.href = '/login?reason=signout';
+					window.location.href = appPath('/login?reason=signout');
 				},
 			});
 		});

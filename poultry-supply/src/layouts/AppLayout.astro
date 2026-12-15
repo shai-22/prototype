@@ -2,6 +2,7 @@
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/fraunces';
 import '../styles/global.css';
+import { appPath } from '../lib/routes';
 
 interface Props {
 	title: string;
@@ -14,34 +15,34 @@ const navGroups = [
 	{
 		label: 'Counter',
 		items: [
-			{ id: 'dashboard', href: '/', label: 'Dashboard', icon: 'dashboard', badge: '' },
-			{ id: 'pos', href: '/pos', label: 'Counter POS', icon: 'cart', badge: '' },
-			{ id: 'inventory', href: '/inventory', label: 'Inventory', icon: 'box', badge: 'inventory' },
+			{ id: 'dashboard', href: appPath('/'), label: 'Dashboard', icon: 'dashboard', badge: '' },
+			{ id: 'pos', href: appPath('/pos'), label: 'Counter POS', icon: 'cart', badge: '' },
+			{ id: 'inventory', href: appPath('/inventory'), label: 'Inventory', icon: 'box', badge: 'inventory' },
 		],
 	},
 	{
 		label: 'Back office',
 		items: [
-			{ id: 'credit', href: '/credit', label: 'Credit & Utang', icon: 'book', badge: 'credit' },
-			{ id: 'procurement', href: '/procurement', label: 'Procurement', icon: 'truck', badge: 'procurement' },
-			{ id: 'dispatch', href: '/dispatch', label: 'Dispatch', icon: 'route', badge: 'dispatch' },
+			{ id: 'credit', href: appPath('/credit'), label: 'Credit & Utang', icon: 'book', badge: 'credit' },
+			{ id: 'procurement', href: appPath('/procurement'), label: 'Procurement', icon: 'truck', badge: 'procurement' },
+			{ id: 'dispatch', href: appPath('/dispatch'), label: 'Dispatch', icon: 'route', badge: 'dispatch' },
 		],
 	},
 	{
 		label: 'Store admin',
-		items: [{ id: 'settings', href: '/settings', label: 'Settings', icon: 'gear', badge: '' }],
+		items: [{ id: 'settings', href: appPath('/settings'), label: 'Settings', icon: 'gear', badge: '' }],
 	},
 ];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-base={appPath('/')}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content="HIKARI Supply OS — a poultry supply and animal feed store operations prototype by HIRAIYA Team HIKARI." />
 		<meta name="theme-color" content="#0f2e22" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/svg+xml" href={appPath('/favicon.svg')} />
 		<title>{title} · HIKARI Supply OS</title>
 		<style is:inline>
 			html:not(.authed) body { visibility: hidden; }
@@ -60,7 +61,7 @@ const navGroups = [
 				if (!ok) {
 					var stale = !!(s && ((s.expiresAt && s.expiresAt <= Date.now()) || (a && s.fp !== String(a.hash || '').slice(0, 16))));
 					var next = location.pathname + location.search;
-					location.replace('/login?next=' + encodeURIComponent(next) + (stale ? '&reason=expired' : ''));
+					location.replace((document.documentElement.dataset.base || '/') + 'login?next=' + encodeURIComponent(next) + (stale ? '&reason=expired' : ''));
 				}
 			})();
 		</script>
@@ -117,7 +118,7 @@ const navGroups = [
 		<a class="skip-link" href="#main">Skip to content</a>
 
 		<aside class="sidebar" id="sidebar" aria-label="Main navigation">
-			<a class="brand" href="/" aria-label="HIKARI Supply OS home">
+			<a class="brand" href={appPath('/')} aria-label="HIKARI Supply OS home">
 				<span class="brand-mark" aria-hidden="true">
 					<svg viewBox="0 0 24 24" fill="none">
 						<circle cx="12" cy="12" r="4" fill="currentColor"/>
@@ -206,7 +207,7 @@ const navGroups = [
 						<div class="popover bell-pop" id="bell-pop" hidden>
 							<div class="popover-head">
 								<strong>Needs attention</strong>
-								<a href="/inventory">Stock room</a>
+								<a href={appPath('/inventory')}>Stock room</a>
 							</div>
 							<div class="bell-list" id="bell-list"></div>
 						</div>

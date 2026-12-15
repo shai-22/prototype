@@ -23,6 +23,7 @@ import {
 	type Product,
 } from '../lib/store';
 import { closeModal, icon, initShell, openModal, toast, updateShell } from '../lib/ui';
+import { appPath } from '../lib/routes';
 
 let state: AppState = loadState();
 let activeTab: 'stock' | 'expiry' | 'logs' = 'stock';
@@ -126,8 +127,8 @@ function stockViewHtml(): string {
 			<strong>No products in your stock room yet</strong>
 			<p>Add feed, vet supplies and equipment in Settings with their opening stock. Lots, expiry dates and FEFO order are created automatically.</p>
 			<div class="empty-actions">
-				<a class="btn btn-primary" href="/settings?tab=products">${icon('plus')} Add products</a>
-				<a class="btn btn-ghost" href="/settings?tab=data">${icon('sparkle')} Load sample store</a>
+				<a class="btn btn-primary" href="${appPath('/settings?tab=products')}">${icon('plus')} Add products</a>
+				<a class="btn btn-ghost" href="${appPath('/settings?tab=data')}">${icon('sparkle')} Load sample store</a>
 			</div>
 		</div>`;
 	}
@@ -200,7 +201,7 @@ function stockViewHtml(): string {
 	const reorder = lowAll.length
 		? `<div class="inv-reorder">
 				<span>${icon('alert')}<span><strong>${lowAll.length} item${lowAll.length === 1 ? '' : 's'}</strong> below the reorder point. Raise a purchase order so the next delivery covers them.</span></span>
-				<a class="btn btn-sm btn-ghost" href="/procurement">Create PO ${icon('arrow-right')}</a>
+				<a class="btn btn-sm btn-ghost" href="${appPath('/procurement')}">Create PO ${icon('arrow-right')}</a>
 			</div>`
 		: '';
 
@@ -239,8 +240,8 @@ function expiryViewHtml(): string {
 			<strong>No tracked lots yet</strong>
 			<p>${state.products.length ? 'Your products have no stock on hand, so there are no lots or expiry dates to watch. Add opening stock or receive a purchase order.' : 'Add a product with opening stock in Settings and its lot and expiry date will be tracked here in FEFO order.'}</p>
 			<div class="empty-actions">
-				<a class="btn btn-primary" href="/settings?tab=products">${icon('box')} ${state.products.length ? 'Update stock on hand' : 'Add products'}</a>
-				${state.products.length ? `<a class="btn btn-ghost" href="/procurement">${icon('truck')} Receive a delivery</a>` : ''}
+				<a class="btn btn-primary" href="${appPath('/settings?tab=products')}">${icon('box')} ${state.products.length ? 'Update stock on hand' : 'Add products'}</a>
+				${state.products.length ? `<a class="btn btn-ghost" href="${appPath('/procurement')}">${icon('truck')} Receive a delivery</a>` : ''}
 			</div>
 		</div>`;
 	}

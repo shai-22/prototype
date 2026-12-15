@@ -28,6 +28,7 @@ import {
 	type Variant,
 } from '../lib/store';
 import { icon, initShell, openModal, toast, updateShell } from '../lib/ui';
+import { appPath } from '../lib/routes';
 
 const state: AppState = loadState();
 
@@ -138,8 +139,8 @@ function renderProducts(): void {
 			<strong>Your catalog is empty</strong>
 			<p>Add your first feed, vet supply or equipment item in Settings to start selling at the counter. Feed items can be sold by whole sack or tingi kilo.</p>
 			<div class="empty-actions">
-				<a class="btn btn-primary" href="/settings?tab=products">${icon('plus')} Add products</a>
-				<a class="btn btn-ghost" href="/settings?tab=data">${icon('sparkle')} Load sample store</a>
+				<a class="btn btn-primary" href="${appPath('/settings?tab=products')}">${icon('plus')} Add products</a>
+				<a class="btn btn-ghost" href="${appPath('/settings?tab=data')}">${icon('sparkle')} Load sample store</a>
 			</div>
 		</div>`;
 		return;

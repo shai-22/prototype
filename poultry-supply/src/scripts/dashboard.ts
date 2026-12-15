@@ -26,6 +26,7 @@ import {
 	type Delivery,
 } from '../lib/store';
 import { icon, initShell, toast, updateShell } from '../lib/ui';
+import { appPath } from '../lib/routes';
 
 const state: AppState = loadState();
 let chartMetric: 'sales' | 'profit' = 'sales';
@@ -91,8 +92,8 @@ function renderAlert(): void {
 		el.innerHTML = `<div class="dash-alert" style="background:var(--green-50);border-color:rgba(42,107,78,.16)">
 			<span class="dash-alert-ico" style="background:var(--green-100);color:var(--green-700)">${icon('sparkle')}</span>
 			<div class="dash-alert-copy"><strong>Welcome to your new store</strong><span>This store starts from zero — no products, farm accounts or sales yet. Add a few products and customers in Settings, or load the sample store to explore every module right away.</span></div>
-			<a class="btn btn-sm btn-primary" href="/settings?tab=products">Set up products ${icon('arrow-right')}</a>
-			<a class="btn btn-sm btn-ghost" href="/settings?tab=data">Load sample data</a>
+			<a class="btn btn-sm btn-primary" href="${appPath('/settings?tab=products')}">Set up products ${icon('arrow-right')}</a>
+			<a class="btn btn-sm btn-ghost" href="${appPath('/settings?tab=data')}">Load sample data</a>
 		</div>`;
 		return;
 	}
@@ -138,7 +139,7 @@ function renderKpis(): void {
 			<div class="kpi-top">
 				<span class="kpi-ico">${icon('cash')}</span>
 				<span class="kpi-label">Counter sales today</span>
-				<a class="kpi-link" href="/pos" aria-label="Open the counter POS">${icon('arrow-up-right')}</a>
+				<a class="kpi-link" href="${appPath('/pos')}" aria-label="Open the counter POS">${icon('arrow-up-right')}</a>
 			</div>
 			<div class="kpi-value">${peso(t.total)}</div>
 			<div class="kpi-foot">
@@ -163,7 +164,7 @@ function renderKpis(): void {
 			<div class="kpi-top">
 				<span class="kpi-ico ico-terra">${icon('book')}</span>
 				<span class="kpi-label">Utang receivable</span>
-				<a class="kpi-link" href="/credit" aria-label="Open the credit ledger">${icon('arrow-up-right')}</a>
+				<a class="kpi-link" href="${appPath('/credit')}" aria-label="Open the credit ledger">${icon('arrow-up-right')}</a>
 			</div>
 			<div class="kpi-value">${peso(aging.total)}</div>
 			<div class="kpi-foot">
@@ -177,7 +178,7 @@ function renderKpis(): void {
 			<div class="kpi-top">
 				<span class="kpi-ico ico-amber">${icon('box')}</span>
 				<span class="kpi-label">Stock &amp; expiry alerts</span>
-				<a class="kpi-link" href="/inventory" aria-label="Open inventory">${icon('arrow-up-right')}</a>
+				<a class="kpi-link" href="${appPath('/inventory')}" aria-label="Open inventory">${icon('arrow-up-right')}</a>
 			</div>
 			<div class="kpi-value">${low}<span class="kpi-value-note">item${low === 1 ? '' : 's'} low on stock</span></div>
 			<div class="kpi-foot">
@@ -361,7 +362,7 @@ function renderAging(): void {
 				<h2>Receivables aging</h2>
 				<p>Utang across ${accounts} active farm account${accounts === 1 ? '' : 's'}</p>
 			</div>
-			<a class="text-link" href="/credit">Open ledger ${icon('arrow-right')}</a>
+			<a class="text-link" href="${appPath('/credit')}">Open ledger ${icon('arrow-right')}</a>
 		</div>
 		<div class="aging-total">
 			<strong>${peso(total)}</strong>
@@ -382,7 +383,7 @@ function renderAging(): void {
 		</div>
 		<div class="aging-foot">
 			<span><strong>${peso(pastDue)}</strong> past due · ${pct(pastDue)}% of receivables</span>
-			<a class="text-link" href="/credit">View farms ${icon('arrow-right')}</a>
+			<a class="text-link" href="${appPath('/credit')}">View farms ${icon('arrow-right')}</a>
 		</div>`;
 }
 
@@ -395,7 +396,7 @@ function renderStockWatch(): void {
 		const ci = categoryIcon(p.category);
 		const onHand = p.kind === 'dual' ? fmtKg(stockUnits(p)) : `${p.stock} ${p.unitLabel}${p.stock === 1 ? '' : 's'}`;
 		const reorder = p.kind === 'dual' ? fmtKg(p.reorderPoint) : `${p.reorderPoint} ${p.unitLabel}s`;
-		return `<a class="watch-row" href="/inventory">
+		return `<a class="watch-row" href="${appPath('/inventory')}">
 			<span class="cat-ico ${ci.cls}">${icon(ci.icon)}</span>
 			<span class="watch-info">
 				<span class="watch-info-top"><strong>${esc(p.shortName)}</strong><span>${onHand}</span></span>
@@ -416,7 +417,7 @@ function renderStockWatch(): void {
 				<h2>Stock watchlist</h2>
 				<p>Fast-moving items below their reorder point</p>
 			</div>
-			<a class="text-link" href="/inventory">Inventory ${icon('arrow-right')}</a>
+			<a class="text-link" href="${appPath('/inventory')}">Inventory ${icon('arrow-right')}</a>
 		</div>
 		<div class="watch-list">
 			${watchRows}
@@ -448,7 +449,7 @@ function renderDispatch(): void {
 		const c = state.customers.find((x) => x.id === d.customerId);
 		const { start, end } = splitWindow(d.window);
 		const badge = d.status === 'Out for delivery' ? `<span class="badge badge-info"><span class="pill-dot"></span>On the road</span>` : `<span class="badge badge-neutral">Scheduled</span>`;
-		return `<a class="trip-row" href="/dispatch">
+		return `<a class="trip-row" href="${appPath('/dispatch')}">
 			<span class="trip-time"><strong>${esc(start)}</strong><small>${esc(end)}</small></span>
 			<span class="trip-main">
 				<strong>${esc(c?.name ?? 'Customer')}</strong>
@@ -464,12 +465,12 @@ function renderDispatch(): void {
 				<h2>Deliveries today</h2>
 				<p>Bulk drops on the road and lined up next</p>
 			</div>
-			<a class="text-link" href="/dispatch">Dispatch board ${icon('arrow-right')}</a>
+			<a class="text-link" href="${appPath('/dispatch')}">Dispatch board ${icon('arrow-right')}</a>
 		</div>
 		<div class="trip-list">
 			${rows || (todays.length
 				? `<div class="empty-state"><span class="empty-ico">${icon('truck')}</span><strong>No more drops lined up</strong><p>Everything scheduled for today has been delivered.</p></div>`
-				: `<div class="empty-state"><span class="empty-ico">${icon('truck')}</span><strong>No deliveries scheduled today</strong><p>Plan a drop on the dispatch board when a farm order is ready to go out.</p><a class="btn btn-sm btn-ghost" href="/dispatch">Open dispatch board</a></div>`)}
+				: `<div class="empty-state"><span class="empty-ico">${icon('truck')}</span><strong>No deliveries scheduled today</strong><p>Plan a drop on the dispatch board when a farm order is ready to go out.</p><a class="btn btn-sm btn-ghost" href="${appPath('/dispatch')}">Open dispatch board</a></div>`)}
 		</div>
 		<div class="trip-summary">
 			<div class="trip-stat"><strong>${delivered}</strong><span>Delivered</span></div>
